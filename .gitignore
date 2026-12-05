@@ -28,3 +28,6 @@ venv/
 .DS_Store
 *.bak*
 *.orig
+
+# Liste locale de termes interdits pour scripts/scan-secrets.sh
+scan-denylist.local.txt
