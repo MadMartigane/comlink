@@ -1,0 +1,30 @@
+# Configuration réelle : jamais versionnée
+config.local.env
+*.local.env
+*.local.*
+.secrets/
+*.env
+!config.example.env
+
+# Données et états locaux (photos, index, bases, journaux)
+*.db
+*.db-*
+*.sqlite
+*.log
+thumbs/
+labels/
+revue/
+work/
+state/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Divers
+.DS_Store
+*.bak*
+*.orig
