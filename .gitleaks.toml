@@ -1,0 +1,17 @@
+# Règles gitleaks propres à comlink, lancées EN PLUS des règles par défaut
+# (scripts/scan-secrets.sh fait deux passes : défaut, puis ce fichier).
+# Pas de [extend] : l'allowlist globale par défaut masquerait ces motifs.
+title = "comlink"
+
+[[rules]]
+id = "google-drive-id"
+description = "Identifiant Google Drive (fichier ou dossier) : doit passer par config.local.env"
+regex = '''(?:^|[^A-Za-z0-9_-])(1[A-Za-z0-9_-]{24,43})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+
+[[rules]]
+id = "email"
+description = "Adresse e-mail réelle"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+[[rules.allowlists]]
+regexes = ['''@example\.(?:com|org|invalid)''']
