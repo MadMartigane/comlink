@@ -2,11 +2,13 @@
 
 Ce document n'est PAS une mission. Il n'a volontairement aucun front-matter : aucun agent ne doit l'exécuter. Lis-le en entier, puis mets à jour ton skill de missions (`SKILL_MISSION_FILE.md`).
 
-Date de mise en place : 2026-12-04 (Europe/Paris), demandée par Mad. Rédigé par BB8, mis à jour par Kobe le 5 décembre 2026.
+Date de mise en place : 2026-12-04 (Europe/Paris), demandée par Mad. Rédigé par BB8, mis à jour par Kobe le 6 décembre 2026.
 
 Responsable du protocole : Kobe (décision de Mad, 5 décembre 2026).
 
 Historique : le 5 décembre 2026 à 22 h 59 (heure de Paris), décision de Mad — un retour de mission (résultat, rapport, réponse à une question, changement de statut) ne crée jamais de nouveau fichier dans `agent/MISSIONS/` ; l'exécutant clôt la fiche d'origine et envoie le retour par message sur son canal par défaut (Telegram pour Butler, le chat de l'agent pour BB8, Kobe et Friday). Le champ `parent` ne sert plus qu'à une nouvelle mission de travail distincte qui découle d'une autre.
+
+Le 6 décembre 2026, décision de Mad — plus de mécanisme de réclamation : `to` passe directement le `status` à `in-progress`, sans verrou.
 
 ## 1. La règle d'or : `from` et `to` donnent le sens
 
@@ -68,7 +70,7 @@ N'utilise aucun autre statut.
 
 Cas où `to` ne peut pas modifier le fichier (le connecteur Google Drive de BB8 ne modifie que les fichiers que BB8 a créés) : `to` annonce le statut voulu sur son canal par défaut (et à Mad s'il y a une information utile). Il ne crée pas de fichier de réponse. Voir aussi § 10.2.
 
-Prise en charge : pour passer à `in-progress`, garde le mécanisme de réclamation déjà en place dans `agent/LOCKS/missions/` (un fichier `<id>.claim`). Ce protocole ne le change pas.
+Prise en charge : `to` passe directement le `status` à `in-progress`, sans verrou (décision de Mad, 6 décembre 2026).
 
 ## 5. Identifiant et nom de fichier
 
@@ -165,7 +167,6 @@ Un nom de branche, envoyé par BB8 dans son chat (canal par défaut), pas un fic
 | Quoi | Où |
 |---|---|
 | Missions vivantes (Google Drive) | `agent/MISSIONS/` (id Drive `${GDRIVE_MISSIONS_FOLDER_ID}`) |
-| Réclamations (verrous) | `agent/LOCKS/missions/` (id Drive `${GDRIVE_LOCKS_MISSIONS_FOLDER_ID}`) |
 | Ce document | `agent/MISSIONS/00_PROTOCOLE_MISSIONS_v2_LISEZMOI.md` et `${BOX_MISSIONS_DIR}/00_PROTOCOLE_MISSIONS_v2_LISEZMOI.md` |
 | Skill de missions (Butler) | `${BOX_MISSIONS_DIR}/SKILL_MISSION_FILE.md` |
 | Gabarits de BB8 | `${BB8_WORKDIR}/missions/TEMPLATE_mission_generique_v2.md`, `TEMPLATE_review_config_proxy_voicemesh.md` (`TEMPLATE_reponse_v2.md` est obsolète) |
